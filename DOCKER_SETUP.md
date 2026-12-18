@@ -7,7 +7,7 @@ Full-stack virtual cat companion with Spring Boot, React, and PostgreSQL.
 ### 1. Clone & Setup
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/TheDev-M/catgpt.git
 cd catgpt
 cp .env.example .env
 ```
@@ -18,8 +18,8 @@ Edit `.env` and set:
 
 ```env
 # Required
-JWT_SECRET=your_super_secret_jwt_key_change_this_in_production
-VITE_HF_TOKEN=your_huggingface_token_here  # Get from https://huggingface.co/settings/tokens
+JWT_SECRET=...      # at least 32 characters: openssl rand -base64 48
+GROQ_API_KEY=...    # get one at https://console.groq.com
 
 # For Docker (use Nginx proxy)
 VITE_API_BASE_URL=PROXY
