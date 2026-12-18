@@ -223,7 +223,7 @@ git clone https://github.com/TheDev-M/catgpt.git
 cd catgpt
 
 # 2. Configure
-cp .env.example .env   # edit as needed (see Environment Variables below)
+cp .env.example .env   # then set JWT_SECRET and GROQ_API_KEY (see Environment Variables below)
 
 # 3. Start
 docker compose up -d
@@ -253,6 +253,10 @@ Nginx proxies `/api/*` to the backend, so there are no CORS issues in the Docker
 ---
 
 ## Environment Variables
+
+### Docker (`.env` in the project root)
+
+Used by `docker compose`. The root [`.env.example`](.env.example) lists every variable `docker-compose.yml` reads. `JWT_SECRET` and `GROQ_API_KEY` are required; `POSTGRES_USER` and `POSTGRES_PASSWORD` set the database credentials, and the rest match the backend and frontend tables below. Keep `VITE_API_BASE_URL=PROXY` so Nginx proxies API calls.
 
 ### Backend (`backend/.env`)
 
