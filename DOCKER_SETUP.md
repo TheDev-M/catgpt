@@ -20,6 +20,8 @@ Edit `.env` and set:
 # Required
 JWT_SECRET=...      # at least 32 characters: openssl rand -base64 48
 GROQ_API_KEY=...    # get one at https://console.groq.com
+GOOGLE_CLIENT_ID=...      # https://console.cloud.google.com/apis/credentials
+GOOGLE_CLIENT_SECRET=...  # redirect URI: http://localhost:8080/login/oauth2/code/google
 
 # For Docker (use Nginx proxy)
 VITE_API_BASE_URL=PROXY
