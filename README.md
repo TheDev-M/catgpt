@@ -223,7 +223,7 @@ git clone https://github.com/TheDev-M/catgpt.git
 cd catgpt
 
 # 2. Configure
-cp .env.example .env   # then set JWT_SECRET and GROQ_API_KEY (see Environment Variables below)
+cp .env.example .env   # then set JWT_SECRET, GROQ_API_KEY, GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET
 
 # 3. Start
 docker compose up -d
@@ -256,7 +256,7 @@ Nginx proxies `/api/*` to the backend, so there are no CORS issues in the Docker
 
 ### Docker (`.env` in the project root)
 
-Used by `docker compose`. The root [`.env.example`](.env.example) lists every variable `docker-compose.yml` reads. `JWT_SECRET` and `GROQ_API_KEY` are required; `POSTGRES_USER` and `POSTGRES_PASSWORD` set the database credentials, and the rest match the backend and frontend tables below. Keep `VITE_API_BASE_URL=PROXY` so Nginx proxies API calls.
+Used by `docker compose`. The root [`.env.example`](.env.example) lists every variable `docker-compose.yml` reads. `JWT_SECRET`, `GROQ_API_KEY`, `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` are required; `POSTGRES_USER` and `POSTGRES_PASSWORD` set the database credentials, and the rest match the backend and frontend tables below. Keep `VITE_API_BASE_URL=PROXY` so Nginx proxies API calls.
 
 ### Backend (`backend/.env`)
 
@@ -270,8 +270,8 @@ Used by `docker compose`. The root [`.env.example`](.env.example) lists every va
 | `JWT_EXPIRATION` | | Token lifetime in ms (default `3600000` = 1 h) |
 | `GROQ_API_KEY` | ✅ | API key from [console.groq.com](https://console.groq.com) |
 | `GROQ_MODEL` | | Chat model override (default `openai/gpt-oss-120b`) |
-| `GOOGLE_CLIENT_ID` | | Google OAuth client ID (OAuth login disabled without it) |
-| `GOOGLE_CLIENT_SECRET` | | Google OAuth client secret |
+| `GOOGLE_CLIENT_ID` | ✅ | Google OAuth client ID from [Google Cloud Console](https://console.cloud.google.com/apis/credentials). The backend will not start without it. Redirect URI: `http://localhost:8080/login/oauth2/code/google` |
+| `GOOGLE_CLIENT_SECRET` | ✅ | Google OAuth client secret |
 | `FRONTEND_URL` | ✅ | Frontend origin used for OAuth redirect, e.g. `http://localhost:5173` |
 | `CORS_ALLOWED_ORIGINS` | | Extra comma-separated origins allowed to call the API from a browser. Defaults to `FRONTEND_URL`, which is all a single-frontend deployment needs. |
 | `THE_CAT_API_KEY` | | Optional — raises The Cat API rate limits |
